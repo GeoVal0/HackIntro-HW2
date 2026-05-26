@@ -4,12 +4,12 @@ First of all, i scanned the QR code that i found outside the amphitheater and go
 
 Then, i connected via netcat and tried to login using as username ```masteryoda``` and as password ```ENLEAZBTOJESIVDIMVDGC5DIMVZD6IJD``` with no success.
 
-While investigating the TOTP, found out that ```ENLEAZBTOJESIVDIMVDGC5DIMVZD6IJD``` is base32-encoded, so i used an online decoder (https://emn178.github.io/online-tools/base32_decode.html) and got ```#V@d3rI$TheFather?!#``` as the output. Again, i tried to login using the same username and the new password that i could have possible just discover, but with no success this time too.
+While investigating the TOTP, found out that ```ENLEAZBTOJESIVDIMVDGC5DIMVZD6IJD``` is base32-encoded, so i used an online decoder (https://emn178.github.io/online-tools/base32_decode.html) and got ```#V@d3rI$TheFather?!#``` as the output. Again, i tried to login using the same username and the new password that i could have possibly just discover, but with no success this time too.
 
 After spending a lot of time trying to understand what is going on, i watched carefully the QR code i had scanned earlier. It was not a regular QR code, but an Aztec QR code. Those QRs have the "bullseye" in the center and three corner squares, just like every QR code.
 
 I uploaded the QR in an online decoder (https://zxing.org/w/decode.jspx) and finally was able to discover the password ```	
-$tr0ng+h3ForceIS!456123789```. Successful login in this time, but i needed an OTP code to get the flag. I noticed that every time i was connecting to the service, the timestamp was different and completely random, so i had to write a python script that generates the OTP code based on the timestamp of the server.
+$tr0ng+h3ForceIS!456123789```. Successful login this time, but i needed an OTP code to get the flag. I noticed that every time i was connecting to the service, the timestamp was different and completely random, so i had to write a python script that generates the OTP code based on the timestamp of the server and the previous secret.
 
 
 ```
