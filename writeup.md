@@ -9,14 +9,14 @@ While investigating the TOTP, found out that ```ENLEAZBTOJESIVDIMVDGC5DIMVZD6IJD
 After spending a lot of time trying to understand what is going on, i watched carefully the QR code i had scanned earlier. It was not a regular QR code, but an Aztec QR code. Those QRs have the "bullseye" in the center and three corner squares, just like every QR code.
 
 I uploaded the QR in an online decoder (https://zxing.org/w/decode.jspx) and finally was able to discover the password ```	
-$tr0ng+h3ForceIS!456123789```. Successful login this time, but i needed an OTP code to get the flag. I noticed that every time i was connecting to the service, the timestamp was different and completely random, so i had to write a python script that generates the OTP code based on the timestamp of the server and the previous secret.
+$tr0ng+h3ForceIS!456123789```. Successful login this time, but i needed an OTP code to get the flag. I noticed that every time i was connecting to the service, the timestamp was different and completely random, so i had to write a python script that generates the OTP code based on the timestamp of the server and the previous secret, which is used as seed.
 
 
 ```
 import pyotp
 from email.utils import parsedate_to_datetime
 
-secret = 'ENLEAZBTOJESIVDIMVDGC5DIMVZD6IJD'
+secret = 'ENLEAZBTOJESIVDIMVDGC5DIMVZD6IJD'                 # shared seed between server and user so the generated OTP is valid
 totp = pyotp.TOTP(secret)
 
 server_time_str = "Sun, 12 Jan 2025 09:50:45 +0000"         # paste the exact timestamp the server prints each time
